@@ -1,4 +1,90 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .topBar {
-  border: 2px;
-  border-width: 2px;
+  background-color: #1A4C59;
+  text-align: center;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topBar h1{
+  color: #ffffff;
+}
+
+body {
+  padding: 0%;
+  margin: 0%;
+  overflow-x: clip;
+  font-family: "Basic", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+section {
+  display: flex; 
+}
+
+nav {
+  background-color: #C18652;
+  padding: 2%;
+  flex-shrink: 0;
+}
+
+nav ul {
+  position: sticky;
+  top: 76px;
+  padding: 0;
+  margin: 0;
+  gap: 0.75rem;
+  display: flex;
+  list-style-type: none;
+  flex-direction: column;
+}
+
+nav ul li a {
+  padding: 8px;
+  border-radius: 12px;
+  display: block;
+  color: #ffffff;
+  background-color: #1A4C59;
+  text-decoration: none;
+  text-align: center;
+}
+
+article {
+  flex: 4;
+  min-width: 0;
+  padding: 15px;
+  background-color: #E9C5A2;
+  overflow-wrap: break-word;
+}
+
+.type1 {
+  background-color: #4a9baf;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.type2 {
+  background-color: #d5a880;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+footer {
+  background-color: #FFEED9;
+  padding: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+footer p {
+  color: #000000;
 }
