@@ -3,52 +3,59 @@
   <head>
     <title>Methods and Results</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
   </head>
   <body>
-    <header class="topBar" >
+    <header class="topBar" id="topBar">
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-expanded="true" aria-controls="sidebar-nav">☰ Sections
+      </button>
       <h1>
         Methods and Results
       </h1>
     </header>
     <section>
-      <nav >
+      <nav id="sidebar-nav">
         <ul>
-          <li><a href="#importance">The Importance</a></li>
-          <li><a href="#reasons">3 Reasons</a></li>
-          <li><a href="#anatomy">Anatomy</a></li>
-          <li><a href="#checklist">Checklist</a></li>
+          <li><a href="#importance">Why Research Challenges Matter</a></li>
+          <li><a href="#reasons">3 Reasons to Include Your Challenges</a></li>
+          <li><a href="#anatomy">Anatomy of a Strong Limitation Statement</a></li>
+          <li><a href="#checklist">Test Your Draft Before You Submit</a></li>
         </ul>
       </nav>
-      <article >
+      <article>
         <div id="importance" class="type1">
           <h2>Why Research Challenges Matter</h2>
-          <p>When you move from high school essays to college research papers, the rules change. In high school, success often meant fitting neat quotes into a five-paragraph template and pretending your argument had zero loose ends. In college, strong academic writing works the opposite way: credibility comes from showing the real conditions behind your work.
-          </p>
-          <p>
-          Every research project hits snags whether that is a small sample size, a tool that didn't scale, an experiment that produced mixed numbers, or a deadline that narrowed what you could test. Leaving those challenges out doesn't make your paper look stronger. It leaves future readers guessing what happened behind the scenes. When you document your obstacles honestly, you give other researchers a clearer recipe to follow, improve, and test next.</p>
+          <div class="side-by-side">
+            <div class="side-text">
+              <p>
+              When you move from high school essays to college computer science papers, the rules change. In high school, success often meant fitting neat quotes into a five-paragraph template and pretending your argument had zero loose ends. In computer science writing, where claims revolve around systems, benchmarks, models, and metrics, credibility comes from showing the real conditions behind your experiments and evaluation.
+              </p>
+              <p>
+              Every CS project hits snags. It could be a narrow dataset, a model or algorithm that hits a scalability wall, a benchmark where trade-offs don't pay off, or hardware and time limits that restrict what you can test. Hiding those roadblocks doesn't make your system look stronger. It leaves other developers and researchers guessing how your code, setup, or results actually behave under constraints. When you document your testing limits and unexpected outcomes transparently, you give future researchers a real foundation to reproduce, debug, and build upon.
+              </p>
+            </div>
+            <img src="assets/writing.jpg" alt="WRITING" class="side-image">
+          </div>
         </div>
-        <div id="reasons" class="type2">
-          <h2>3 Reasons to Include Your Challenges</h2>
-          <ul>
-            <li><b>Transparency Builds Trust:</b> 
-              <p>Readers don't expect perfection, they expect honesty. Naming the boundaries of your study proves you understand your own evidence and aren't stretching your claims beyond what the data can support.
-              </p>
-            </li>
-            <li><b>You Leave a "Recipe" for Future Work:</b>
-              <p>Research is a conversation across time. Explaining where your setup fell short saves the next person from hitting the exact same wall—and shows them where to pick up where you left off.
-              </p>
-            </li>
-            <li><b>Mixed or "Insignificant" Results Still Count:</b>
-              <p>Finding out that an approach didn't produce a strong effect or only worked under specific conditions is still useful knowledge. Showing where the threshold sits helps refine future questions.
-              </p>
-            </li>
-          </ul>
+      <div id="reasons" class="type1">
+        <h2>3 Reasons to Include Your Challenges</h2>
+        <div class="side-by-side">
+          <div class="side-text">
+            <ul>
+              <li><b>Transparency Builds Trust:</b>
+                <p>Readers don't expect perfection, they expect honesty. Naming the boundaries of your study proves you understand your own evidence and aren't stretching your claims beyond what the data can support.</p>
+              </li>
+              <li><b>You Leave a "Recipe" for Future Work:</b>
+                <p>Research is a conversation across time. Explaining where your setup fell short saves the next person from hitting the exact same wall—and shows them where to pick up where you left off.</p>
+              </li>
+              <li><b>Mixed or "Insignificant" Results Still Count:</b>
+                <p>Finding out that an approach didn't produce a strong effect or only worked under specific conditions is still useful knowledge. Showing where the threshold sits helps refine future questions.</p>
+              </li>
+            </ul>
+          </div>
+          <img src="assets/research.jpg.avif" alt="RESEARCH" class="side-image">
         </div>
-        <!-- <div>
-          <h2>One Story, Three Sections</h1>
-          <p>A common mistake is treating limitations like a quick apology tacked onto the very last paragraph. In published research, authors weave context across Methods, Results, and Discussion so readers can trace how constraints shaped the findings from start to finish.
-          </p>
-        </div> -->
+      </div>
         <div id="anatomy" class="type1">
           <h2>Anatomy of a Strong Limitation Statement</h2>
           <h3>Use this three-part structure whenever you need to explain a research challenge:</h3>
@@ -63,70 +70,114 @@
               <b>Pivot to a next step:</b> Suggest a concrete follow-up action for future research.
             </li>
           </ul>
-          <h3>Vague vs. Transparent</h3>
-            <h4>Instead of apologizing vaguely:</h4>
-              <p><i>
-                "One limitation of this paper is that I didn't have enough time or data to test everything, so the results might not be completely accurate."</i>
+          <div class="compare-box" id="vague-transparent-widget">
+            <div class="compare-header">
+            <h3>Vague vs. Transparent CS Writing</h3>
+              <div class="compare-controls" role="group" aria-label="Toggle draft version">
+                <button type="button" class="toggle-btn active" data-mode="vague">
+                  Vague Draft
+                </button>
+                <button type="button" class="toggle-btn" data-mode="transparent">
+                  Transparent CS Revision
+                </button>
+              </div>
+            </div>
+
+            <div class="compare-card is-vague" id="compare-card">
+              <span class="compare-badge" id="compare-badge">Weak: Hides System Limits</span>
+              <p class="compare-quote" id="compare-quote">
+                "Our API handled user requests efficiently, though there were some minor performance issues during heavier testing."
               </p>
-              <p>
-                <b>Why this falls short:</b> It sounds like an excuse, leaves the reader unsure which parts of the paper to trust, and offers no direction for follow-up work.</p>
-            <h4>Try transparent, forward-looking framing:</h4>
-              <p><i>
-                "Because this analysis examined a focused sample of six recent articles, the rhetorical patterns identified here reflect contemporary trends rather than the entire field. Future studies should expand this corpus across additional subfields and publication years to test whether these conventions hold at a larger scale."</i>
-              </p>
-              <p>
-                <b>Why this works:</b> It defines the exact boundary (six recent articles), clarifies what the findings do support, and gives future writers a clear next step
-              </p>
+              <div class="compare-breakdown" id="compare-breakdown">
+                <p><strong>Why this falls short:</strong> Doesn't specify hardware, concurrency load, latency numbers, or what broke, making the benchmark impossible to reproduce.</p>
+              </div>
+            </div>
+          </div>
           <h3>Starter Phrases You Can Adapt:</h3>
-          <ul>
-            <li>In Methods (Setting Scope):</li>
-              <ul>
-                <li><i>"To keep testing consistent within [time/resource constraint], this study focused specifically on..."</i></li>
-                <li><i>"Data collection was bounded by [specific factor], meaning cases involving [edge case] fall outside this setup."</i></li>
+          <p class="phrase-hint">Click any phrase below to copy it to your clipboard:</p>
+
+          <ul class="phrase-groups">
+            <li>
+              <strong>In Methods (Setting Scope):</strong>
+              <ul class="phrase-list">
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"To keep testing consistent within [time/resource constraint], this study focused specifically on..."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"Data collection was bounded by [specific factor], meaning cases involving [edge case] fall outside this setup."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
               </ul>
-            <li>In Results (Framing Mixed or Non-Significant Outcomes):</li>
-              <ul>
-                <li><i>"While [Metric A] exceeded the target threshold, [Metric B] showed no consistent difference across conditions."</i></li>
-                <li><i>"These results hold under [Condition X], though performance drops when [Condition Y] is introduced."</i></li>
+            </li>
+
+            <li>
+              <strong>In Results (Framing Mixed or Non-Significant Outcomes):</strong>
+              <ul class="phrase-list">
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"While [Metric A] exceeded the target threshold, [Metric B] showed no consistent difference across conditions."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"These results hold under [Condition X], though performance drops when [Condition Y] is introduced."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
               </ul>
-            <li>In Discussion (Bridging to Future Work):</li>
-              <ul>
-              <li><i>"A key challenge in this approach is [constraint]; addressing this will require..."</i></li>
-              <li><i>"Limitations and future work include expanding [dataset/test conditions] and evaluating [new variable]..."</i></li>
+            </li>
+
+            <li>
+              <strong>In Discussion (Bridging to Future Work):</strong>
+              <ul class="phrase-list">
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"A key challenge in this approach is [constraint]; addressing this will require..."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="phrase-chip">
+                    <span class="phrase-text">"Limitations and future work include expanding [dataset/test conditions] and evaluating [new variable]..."</span>
+                    <span class="copy-pill">Click to copy</span>
+                  </button>
+                </li>
               </ul>
+            </li>
           </ul>
         </div>
-        <div id="checklist" class="type2">
+        <div id="checklist" class="type1">
           <h2>Test Your Draft Before You Submit</h2>
           <p>When you've been staring at your own research for weeks, it's easy to skip details that feel obvious to you but confusing to someone reading your paper for the first time. Before turning in your draft, run through this quick check or hand your paper to a friend outside your class.
           </p>
-          <form>
-            <label>Self-Check & Peer-Test Checklist:
-            </label><br>
-              <input type="checkbox" name="snags" value="isSnag"> 
-                <b>No hidden snags:</b>
-                <br>Did I mention any major obstacle, narrow sample, or tool limitation that shaped my findings?
-              <br>
-              <input type="checkbox" name="position" value="isPosition">
-                <b>Right section, right job:</b> 
-                <br>Are setup limits explained in <i>Methods</i>, honest numbers shown in <i>Results</i>, and bigger-picture takeaways/next steps explored in <i>Discussion</i>?
-              <br>
-              <input type="checkbox" name="overpromising" value="isOverpromising"> 
-                <b>Claims match evidence:</b> <br>Did I avoid overpromising <i>("this proves...")</i> when my evidence only supports a narrower claim <i>("this suggests within this sample...")</i>  
-              <br>
-              <input type="checkbox" name="roadmap" value="isRoadmap"> 
-                <b>Clear roadmap:</b> 
-                <br>If another student wanted to continue my project, could they tell what to keep and what to improve?
-              <br>
-              <input type="checkbox" name="outsider" value="outsiderCheck"> 
-                <b>The "Outside Reader" Test:</b> 
-                <br>Ask someone outside your major or class to read your Methods and Discussion, then answer two questions:
+          <div class="checklist-box">
+            <h3>Self-Check & Peer-Test Checklist:</h3>
+            <div class="compare-card">
+            <form>
+              <label><input type="checkbox">No hidden snags:</label>
+              <p>Did I mention any major obstacle, narrow sample, or tool limitation that shaped my findings?</p><br>
+              <label><input type="checkbox">Right section, right job:</label>
+                <p>Are setup limits explained in <i>Methods</i>, honest numbers shown in <i>Results</i>, and bigger-picture takeaways/next steps explored in <i>Discussion</i>?</p><br>
+              <label><input type="checkbox">Claims match evidence:</label>
+                <p>Did I avoid overpromising <i>("this proves...")</i> when my evidence only supports a narrower claim <i>("this suggests within this sample...")</i></p><br>  
+              <label><input type="checkbox">Clear roadmap:</label> 
+                <p>If another student wanted to continue my project, could they tell what to keep and what to improve?</p><br>
+              <label><input type="checkbox">The "Outside Reader" Test:</label> 
+                <p>Ask someone outside your major or class to read your Methods and Discussion, then answer two questions:
                 <ul>
                   <li><i>"In your own words, what got in the way or limited this study?"</i></li>
                   <li><i>"What do you think the next researcher should try?"</i></li>
                 </ul>
-              <br>
-          </form>
+              </p>
+            </form>
+            </div>
+          </div>
         </div>
       </article>
     </section>
